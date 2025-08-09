@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .quiz-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2 id="question"></h2>
+        <div id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <button id="next-btn" style="display:none;">Next Question</button>
+        <div id="score"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What is the capital of France?",
+                options: ["Berlin", "Madrid", "Paris", "Rome"],
+                answer: "Paris"
+            },
+            {
+                question: "Which programming language runs in the browser?",
+                options: ["Python", "Java", "C++", "JavaScript"],
+                answer: "JavaScript"
+            },
+            {
+                question: "What is 2 + 2?",
+                options: ["3", "4", "5", "22"],
+                answer: "4"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const feedbackEl = document.getElementById('feedback');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreEl = document.getElementById('score');
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionEl.textContent = currentQuestion.question;
+            optionsEl.innerHTML = '';
+            feedbackEl.textContent = '';
+            nextBtn.style.display = 'none';
+
+            currentQuestion.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(option);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selected) {
+            const correct = questions[currentQuestionIndex].answer;
+            if (selected === correct) {
+                feedbackEl.textContent = "✅ Correct!";
+                feedbackEl.style.color = "green";
+                score++;
+            } else {
+                feedbackEl.textContent = `❌ Wrong! Correct answer: ${correct}`;
+                feedbackEl.style.color = "red";
+            }
+            nextBtn.style.display = 'inline-block';
+        }
+
+        nextBtn.onclick = () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                questionEl.textContent = "Quiz Completed!";
+                optionsEl.innerHTML = '';
+                feedbackEl.textContent = '';
+                nextBtn.style.display = 'none';
+                scoreEl.textContent = `Your Score: ${score} / ${questions.length}`;
+            }
+        };
+
+        loadQuestion();
+    </script>
+</body>
+</html>
